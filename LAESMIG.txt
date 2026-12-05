@@ -1,0 +1,8 @@
+SÅDAN GØR DU
+1. Pak zip-filen ud.
+2. Opret et nyt repository på github.com (fx "min-app"). Vælg Public og "Add a README".
+3. Add file -> Upload files. Upload alle filerne (ikke selve zip-filen). Tryk Commit changes.
+4. Settings -> Pages -> Deploy from a branch -> main og / (root) -> Save.
+5. Vent et par minutter og åbn https://DIT-BRUGERNAVN.github.io/min-app/
+6. iPhone (Safari): Del -> Føj til hjemmeskærm.
+   Android (Chrome): menu (tre prikker) -> Føj til startskærm / Installer app.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Min App</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Min App">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;max-width:500px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 40px}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font-size:16px;padding:12px;border:1px solid #8888;border-radius:10px}
+button{font-size:16px;padding:12px 16px;border:0;border-radius:10px;background:#2563eb;color:#fff}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #8884}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;opacity:.5}
+li input{width:22px;height:22px}
+li button{background:transparent;color:#dc2626}
+</style>
+</head>
+<body>
+<h1>Min huskeliste</h1>
+<form id="form">
+  <input type="text" id="felt" placeholder="Skriv en opgave..." autocomplete="off">
+  <button>Tilføj</button>
+</form>
+<ul id="liste"></ul>
+<script>
+let opgaver = [];
+try { opgaver = JSON.parse(localStorage.getItem('min-app-opgaver')) || []; } catch (e) {}
+const liste = document.getElementById('liste');
+const felt = document.getElementById('felt');
+function gem() { try { localStorage.setItem('min-app-opgaver', JSON.stringify(opgaver)); } catch (e) {} }
+function vis() {
+  liste.innerHTML = '';
+  opgaver.forEach((o, i) => {
+    const li = document.createElement('li');
+    if (o.done) li.className = 'done';
+    const boks = document.createElement('input');
+    boks.type = 'checkbox'; boks.checked = o.done;
+    boks.onchange = () => { o.done = boks.checked; gem(); vis(); };
+    const tekst = document.createElement('span');
+    tekst.textContent = o.tekst;
+    const slet = document.createElement('button');
+    slet.textContent = 'Slet';
+    slet.onclick = () => { opgaver.splice(i, 1); gem(); vis(); };
+    li.append(boks, tekst, slet);
+    liste.append(li);
+  });
+}
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault();
+  const t = felt.value.trim();
+  if (!t) return;
+  opgaver.push({ tekst: t, done: false });
+  felt.value = ''; gem(); vis();
+};
+vis();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
